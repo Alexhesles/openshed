@@ -3,6 +3,7 @@ import { supabase } from './lib/supabase.js'
 import { GlobalStyles } from './components/atoms.jsx'
 import Nav, { Sidebar } from './components/Nav.jsx'
 
+import LandingScreen from './screens/LandingScreen.jsx'
 import AuthScreen       from './screens/AuthScreen.jsx'
 import HomeScreen       from './screens/HomeScreen.jsx'
 import BrowseScreen     from './screens/BrowseScreen.jsx'
@@ -31,6 +32,7 @@ const FONT = "'Inter','SF Pro Display',-apple-system,sans-serif"
 export default function App() {
   const [session,        setSession]        = useState(null)
   const [loading,        setLoading]        = useState(true)
+  const [showAuth,       setShowAuth]       = useState(false)
   const [screen,         setScreen]         = useState('home')
   const [history,        setHistory]        = useState(['home'])
   const [homeKey,        setHomeKey]        = useState(0)
@@ -113,7 +115,9 @@ export default function App() {
     <div style={{ height:'100vh', background:'#F5F5F7', fontFamily:FONT, display:'flex', flexDirection:'column' }}>
       <GlobalStyles/>
       <div style={{ flex:1, overflow:'hidden' }}>
-        <AuthScreen onAuth={() => setScreen('home')}/>
+        {showAuth
+          ? <AuthScreen onAuth={() => setScreen('home')}/>
+          : <LandingScreen onStart={() => setShowAuth(true)}/>}
       </div>
     </div>
   )
